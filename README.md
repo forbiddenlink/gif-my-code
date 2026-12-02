@@ -24,7 +24,11 @@ It is for developers who want animated code snippets for READMEs, tutorials, doc
 
 ## Installation
 
-Requires Go 1.26 or newer (`go.mod`). `ffmpeg` is optional and only needed for MP4 output.
+Download a prebuilt binary (macOS, Linux, Windows; amd64 and arm64) from the
+[Releases page](https://github.com/forbiddenlink/gif-my-code/releases) and verify it
+against `checksums.txt`. Releases are built by GoReleaser when a `v*` tag is pushed.
+
+Or, with Go: requires Go 1.26 or newer (`go.mod`). `ffmpeg` is optional and only needed for MP4 output.
 
 ```bash
 go install github.com/forbiddenlink/gif-my-code@latest

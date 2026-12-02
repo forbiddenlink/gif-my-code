@@ -1,0 +1,56 @@
+version: 2
+
+project_name: gif-my-code
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: gif-my-code
+    main: .
+    binary: gif-my-code
+    env:
+      - CGO_ENABLED=0
+    goos: [darwin, linux, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags: ["-s -w"]
+
+archives:
+  - id: default
+    formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files: [LICENSE, README.md]
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+changelog:
+  sort: asc
+  filters:
+    exclude: ["^docs:", "^test:", "^chore:"]
+
+# Homebrew tap: DISABLED until the tap is set up.
+# Setup steps (owner only):
+#   1. Create the repo forbiddenlink/homebrew-tap.
+#   2. Create a token with contents:write on that repo and add it to this repo
+#      as the Actions secret HOMEBREW_TAP_TOKEN.
+#   3. Pass it in .github/workflows/release.yml via env HOMEBREW_TAP_TOKEN.
+#   4. Uncomment the block below.
+# brews:
+#   - name: gif-my-code
+#     repository:
+#       owner: forbiddenlink
+#       name: homebrew-tap
+#       token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+#     directory: Formula
+#     homepage: https://github.com/forbiddenlink/gif-my-code
+#     description: Turn code into animated GIFs
+#     license: MIT
+#     test: |
+#       system "#{bin}/gif-my-code", "--help"
